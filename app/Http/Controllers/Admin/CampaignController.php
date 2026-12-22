@@ -36,7 +36,7 @@ class CampaignController extends Controller
         $data['cover_path'] = $this->storeUpload($request, 'cover', 'campaign-photos');
         $campaign = DonationCampaign::query()->create($data);
 
-        return redirect()->route('admin.campaigns.show', $campaign)->with('status', 'देणगी मोहीम तयार झाली — खालील लिंक शेअर करा.');
+        return redirect()->route('admin.campaigns.show', $campaign)->with('status', __('देणगी मोहीम तयार झाली — खालील लिंक शेअर करा.'));
     }
 
     public function show(DonationCampaign $campaign): View
@@ -59,18 +59,18 @@ class CampaignController extends Controller
         $data['cover_path'] = $this->storeUpload($request, 'cover', 'campaign-photos', $campaign->cover_path);
         $campaign->update($data);
 
-        return redirect()->route('admin.campaigns.show', $campaign)->with('status', 'मोहीम अद्ययावत झाली.');
+        return redirect()->route('admin.campaigns.show', $campaign)->with('status', __('मोहीम अद्ययावत झाली.'));
     }
 
     public function destroy(DonationCampaign $campaign): RedirectResponse
     {
         if ($campaign->donations()->where('payment_status', 'paid')->exists()) {
-            return back()->withErrors(['campaign' => 'या मोहिमेत देणग्या जमा आहेत — हटवण्याऐवजी "बंद" करा.']);
+            return back()->withErrors(['campaign' => __('या मोहिमेत देणग्या जमा आहेत — हटवण्याऐवजी "बंद" करा.')]);
         }
 
         $campaign->delete();
 
-        return redirect()->route('admin.campaigns.index')->with('status', 'मोहीम हटवली.');
+        return redirect()->route('admin.campaigns.index')->with('status', __('मोहीम हटवली.'));
     }
 
     private function validated(Request $request, ?DonationCampaign $campaign = null): array
@@ -84,7 +84,7 @@ class CampaignController extends Controller
             'min_amount' => 'nullable|numeric|min:1',
             'ends_on' => 'nullable|date',
             'cover' => 'nullable|image|max:5120',
-        ], ['slug.regex' => 'लिंक नाव फक्त इंग्रजी लहान अक्षरे, अंक व "-" वापरून लिहा.']);
+        ], ['slug.regex' => __('लिंक नाव फक्त इंग्रजी लहान अक्षरे, अंक व "-" वापरून लिहा.')]);
         unset($data['cover']);
 
         $data['slug'] = ($data['slug'] ?? null) ?: ($campaign?->slug ?? $this->uniqueSlug($data['title']));

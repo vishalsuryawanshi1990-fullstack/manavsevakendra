@@ -20,7 +20,7 @@ class MemberController extends Controller
 
         if ($request->query('export') === 'csv') {
             return $this->csv('members-'.now()->format('Y-m-d').'.csv',
-                ['सदस्य क्र.', 'नाव', 'प्रकार', 'मोबाईल', 'व्हॉट्सअॅप', 'ई-मेल', 'तालुका', 'जिल्हा', 'रक्तगट', 'सामील दिनांक', 'स्थिती'],
+                [__('सदस्य क्र.'), __('नाव'), __('प्रकार'), __('मोबाईल'), __('व्हॉट्सअॅप'), __('ई-मेल'), __('तालुका'), __('जिल्हा'), __('रक्तगट'), __('सामील दिनांक'), __('स्थिती')],
                 $query->cursor()->map(fn (Member $m) => [
                     $m->member_number, $m->full_name, $m->typeLabel(), $m->mobile, $m->whatsapp, $m->email,
                     $m->taluka, $m->district, $m->blood_group, optional($m->joined_on)->format('d-m-Y'), $m->status,
@@ -52,7 +52,7 @@ class MemberController extends Controller
         $data['photo_path'] = $this->storeUpload($request, 'photo', 'member-photos');
         $member = Member::query()->create($data);
 
-        return redirect()->route('admin.members.show', $member)->with('status', 'सदस्य जोडला.');
+        return redirect()->route('admin.members.show', $member)->with('status', __('सदस्य जोडला.'));
     }
 
     public function show(Member $member): View
@@ -73,14 +73,14 @@ class MemberController extends Controller
         $data['photo_path'] = $this->storeUpload($request, 'photo', 'member-photos', $member->photo_path);
         $member->update($data);
 
-        return redirect()->route('admin.members.show', $member)->with('status', 'सदस्य माहिती अद्ययावत झाली.');
+        return redirect()->route('admin.members.show', $member)->with('status', __('सदस्य माहिती अद्ययावत झाली.'));
     }
 
     public function destroy(Member $member): RedirectResponse
     {
         $member->delete();
 
-        return redirect()->route('admin.members.index')->with('status', 'सदस्य हटवला.');
+        return redirect()->route('admin.members.index')->with('status', __('सदस्य हटवला.'));
     }
 
     private function filtered(Request $request)

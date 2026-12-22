@@ -47,8 +47,8 @@ class NoticeController extends Controller
         }
 
         $msg = $notice->send_email
-            ? "सूचना प्रसिद्ध — {$notice->email_sent_count} जणांना ई-मेल पाठवला".($notice->email_failed_count ? ", {$notice->email_failed_count} अयशस्वी" : '').'.'
-            : 'सूचना प्रसिद्ध झाली.';
+            ? __('सूचना प्रसिद्ध — :sent जणांना ई-मेल पाठवला, :failed अयशस्वी.', ['sent' => $notice->email_sent_count, 'failed' => $notice->email_failed_count])
+            : __('सूचना प्रसिद्ध झाली.');
 
         return redirect()->route('admin.notices.show', $notice)->with('status', $msg);
     }
@@ -71,14 +71,14 @@ class NoticeController extends Controller
         $notice->forceFill(['send_email' => true, 'email_sent_count' => 0, 'email_failed_count' => 0])->save();
         $this->sendEmails($notice, $erp);
 
-        return back()->with('status', "ई-मेल पुन्हा पाठवले — {$notice->email_sent_count} यशस्वी, {$notice->email_failed_count} अयशस्वी.");
+        return back()->with('status', __('ई-मेल पुन्हा पाठवले — :sent यशस्वी, :failed अयशस्वी.', ['sent' => $notice->email_sent_count, 'failed' => $notice->email_failed_count]));
     }
 
     public function destroy(Notice $notice): RedirectResponse
     {
         $notice->delete();
 
-        return redirect()->route('admin.notices.index')->with('status', 'सूचना हटवली.');
+        return redirect()->route('admin.notices.index')->with('status', __('सूचना हटवली.'));
     }
 
     private function sendEmails(Notice $notice, ErpService $erp): void

@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLogin(): \Illuminate\View\View
+    public function showLogin(): View
     {
         return view('admin.login');
     }
@@ -22,13 +23,13 @@ class AuthController extends Controller
         ]);
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'चुकीचा ई-मेल किंवा पासवर्ड.'])->onlyInput('email');
+            return back()->withErrors(['email' => __('चुकीचा ई-मेल किंवा पासवर्ड.')])->onlyInput('email');
         }
 
         if (! Auth::user()->is_admin) {
             Auth::logout();
 
-            return back()->withErrors(['email' => 'तुम्हाला admin पॅनलमध्ये प्रवेश नाही.']);
+            return back()->withErrors(['email' => __('तुम्हाला admin पॅनलमध्ये प्रवेश नाही.')]);
         }
 
         $request->session()->regenerate();

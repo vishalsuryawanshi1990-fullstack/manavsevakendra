@@ -23,21 +23,21 @@ class SocialLinkController extends Controller
     {
         SocialLink::query()->create($this->validated($request));
 
-        return redirect()->route('admin.social.index')->with('status', 'सोशल मीडिया लिंक जोडली.');
+        return redirect()->route('admin.social.index')->with('status', __('सोशल मीडिया लिंक जोडली.'));
     }
 
     public function update(Request $request, SocialLink $social): RedirectResponse
     {
         $social->update($this->validated($request));
 
-        return redirect()->route('admin.social.index')->with('status', 'लिंक अद्ययावत झाली.');
+        return redirect()->route('admin.social.index')->with('status', __('लिंक अद्ययावत झाली.'));
     }
 
     public function destroy(SocialLink $social): RedirectResponse
     {
         $social->delete();
 
-        return redirect()->route('admin.social.index')->with('status', 'लिंक हटवली.');
+        return redirect()->route('admin.social.index')->with('status', __('लिंक हटवली.'));
     }
 
     private function validated(Request $request): array

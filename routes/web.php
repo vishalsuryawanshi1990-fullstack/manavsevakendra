@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DonateController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Middleware\SetAdminLocale;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [RegistrationController::class, 'create'])->name('register.create');
@@ -26,7 +27,14 @@ Route::get('donate/{slug?}', [DonateController::class, 'show'])->name('donate.sh
 Route::post('donate/checkout', [DonateController::class, 'store'])->middleware('throttle:10,1')->name('donate.store');
 Route::post('donate/verify', [DonateController::class, 'verify'])->name('donate.verify');
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('admin.locale')->group(function () {
+    Route::get('locale/{locale}', function (string $locale) {
+        abort_unless(array_key_exists($locale, SetAdminLocale::LOCALES), 404);
+        session(['admin_locale' => $locale]);
+
+        return back();
+    })->name('locale');
+
     Route::get('login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('login', [AuthController::class, 'login'])->middleware('throttle:6,1')->name('login.attempt');
 

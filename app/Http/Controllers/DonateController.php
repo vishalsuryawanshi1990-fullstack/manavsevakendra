@@ -21,6 +21,9 @@ class DonateController extends Controller
 {
     public function show(?string $slug = null): View
     {
+        // The public page is Marathi; it shares the admin share-buttons partial, which is translatable.
+        app()->setLocale('mr');
+
         $campaign = $slug ? DonationCampaign::query()->where('slug', $slug)->firstOrFail() : null;
 
         return view('donate', [

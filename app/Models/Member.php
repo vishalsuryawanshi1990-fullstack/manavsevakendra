@@ -40,7 +40,7 @@ class Member extends Model
 
     public function typeLabel(): string
     {
-        return self::TYPES[$this->membership_type] ?? $this->membership_type;
+        return __(self::TYPES[$this->membership_type] ?? $this->membership_type);
     }
 
     /** The number to use for WhatsApp click-to-chat, digits only with the India country code. */

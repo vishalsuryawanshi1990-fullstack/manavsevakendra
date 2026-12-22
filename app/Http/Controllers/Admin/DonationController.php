@@ -40,7 +40,7 @@ class DonationController extends Controller
 
         if ($request->query('export') === 'csv') {
             return $this->csv('donations-'.now()->format('Y-m-d').'.csv',
-                ['पावती क्र.', 'दिनांक', 'देणगीदार', 'मोबाईल', 'ई-मेल', 'PAN', 'रक्कम', 'पद्धत', 'स्थिती', 'मोहीम', 'Razorpay Payment ID'],
+                [__('पावती क्र.'), __('दिनांक'), __('देणगीदार'), __('मोबाईल'), __('ई-मेल'), 'PAN', __('रक्कम'), __('पद्धत'), __('स्थिती'), __('मोहीम'), 'Razorpay Payment ID'],
                 $query->cursor()->map(fn (Donation $d) => [
                     $d->receipt_number, optional($d->paid_at ?? $d->created_at)->format('d-m-Y'), $d->donor_name, $d->mobile,
                     $d->email, $d->pan_number, $d->amount, $d->mode, $d->payment_status, $d->campaign?->title, $d->razorpay_payment_id,
@@ -89,7 +89,7 @@ class DonationController extends Controller
         $donation = Donation::query()->create($data);
         $erp->recordIncome($donation);
 
-        return redirect()->route('admin.donations.receipt', $donation)->with('status', "देणगी नोंदवली — पावती {$donation->receipt_number}.");
+        return redirect()->route('admin.donations.receipt', $donation)->with('status', __('देणगी नोंदवली — पावती :receipt.', ['receipt' => $donation->receipt_number]));
     }
 
     public function receipt(Donation $donation): View
@@ -105,12 +105,12 @@ class DonationController extends Controller
     public function destroy(Donation $donation): RedirectResponse
     {
         if ($donation->payment_status === 'paid' && $donation->mode === 'online') {
-            return back()->withErrors(['donation' => 'ऑनलाइन यशस्वी देणगी हटवता येत नाही (Razorpay मध्ये नोंद आहे).']);
+            return back()->withErrors(['donation' => __('ऑनलाइन यशस्वी देणगी हटवता येत नाही (Razorpay मध्ये नोंद आहे).')]);
         }
 
         Transaction::query()->where('source_type', $donation->getMorphClass())->where('source_id', $donation->id)->delete();
         $donation->delete();
 
-        return redirect()->route('admin.donations.index')->with('status', 'देणगी नोंद व संबंधित हिशेब नोंद हटवली.');
+        return redirect()->route('admin.donations.index')->with('status', __('देणगी नोंद व संबंधित हिशेब नोंद हटवली.'));
     }
 }

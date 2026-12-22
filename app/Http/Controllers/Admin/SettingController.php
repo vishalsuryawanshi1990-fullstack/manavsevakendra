@@ -39,6 +39,6 @@ class SettingController extends Controller
             Setting::set($key, (string) $value);
         }
 
-        return back()->with('status', 'सेटिंग्स जतन झाल्या.');
+        return back()->with('status', __('सेटिंग्स जतन झाल्या.'));
     }
 }

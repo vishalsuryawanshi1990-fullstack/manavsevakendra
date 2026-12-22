@@ -39,7 +39,7 @@ class BodyMemberController extends Controller
         $data['photo_path'] = $this->storeUpload($request, 'photo', 'body-photos');
         BodyMember::query()->create($data);
 
-        return redirect()->route('admin.body.index')->with('status', 'पदाधिकारी जोडले.');
+        return redirect()->route('admin.body.index')->with('status', __('पदाधिकारी जोडले.'));
     }
 
     public function edit(BodyMember $body): View
@@ -53,14 +53,14 @@ class BodyMemberController extends Controller
         $data['photo_path'] = $this->storeUpload($request, 'photo', 'body-photos', $body->photo_path ?: $body->member?->photo_path);
         $body->update($data);
 
-        return redirect()->route('admin.body.index')->with('status', 'पदाधिकारी माहिती अद्ययावत झाली.');
+        return redirect()->route('admin.body.index')->with('status', __('पदाधिकारी माहिती अद्ययावत झाली.'));
     }
 
     public function destroy(BodyMember $body): RedirectResponse
     {
         $body->delete();
 
-        return redirect()->route('admin.body.index')->with('status', 'पदाधिकारी हटवले.');
+        return redirect()->route('admin.body.index')->with('status', __('पदाधिकारी हटवले.'));
     }
 
     private function form(BodyMember $body): View

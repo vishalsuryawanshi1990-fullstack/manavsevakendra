@@ -213,3 +213,11 @@ input[type=url], input[type=file], input[type=tel] { width: 100%; padding: .55re
   .admin-main { padding: 0; }
   .card { box-shadow: none; }
 }
+
+/* Language switch (मराठी / English) */
+.locale-switch { display: inline-flex; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 2px; margin-bottom: 1.25rem; }
+.locale-switch a { padding: .25rem .75rem; border-radius: 999px; font-size: .78rem; font-weight: 700; text-decoration: none; color: #cddcf3; }
+.locale-switch a.on { background: var(--gold-500); color: #fff; }
+.login-card .locale-switch { border-color: #cbd5e1; display: flex; width: max-content; margin: 0 auto 1rem; }
+.login-card .locale-switch a { color: var(--navy-700); }
+.login-card .locale-switch a.on { color: #fff; }

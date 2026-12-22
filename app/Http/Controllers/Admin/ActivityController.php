@@ -49,7 +49,7 @@ class ActivityController extends Controller
         $data['cover_path'] = $this->storeUpload($request, 'cover', 'activity-photos');
         Activity::query()->create($data);
 
-        return redirect()->route('admin.activities.index')->with('status', 'सामाजिक उपक्रम जोडला.');
+        return redirect()->route('admin.activities.index')->with('status', __('सामाजिक उपक्रम जोडला.'));
     }
 
     public function edit(Activity $activity): View
@@ -63,14 +63,14 @@ class ActivityController extends Controller
         $data['cover_path'] = $this->storeUpload($request, 'cover', 'activity-photos', $activity->cover_path);
         $activity->update($data);
 
-        return redirect()->route('admin.activities.index')->with('status', 'सामाजिक उपक्रम अद्ययावत झाला.');
+        return redirect()->route('admin.activities.index')->with('status', __('सामाजिक उपक्रम अद्ययावत झाला.'));
     }
 
     public function destroy(Activity $activity): RedirectResponse
     {
         $activity->delete();
 
-        return redirect()->route('admin.activities.index')->with('status', 'सामाजिक उपक्रम हटवला.');
+        return redirect()->route('admin.activities.index')->with('status', __('सामाजिक उपक्रम हटवला.'));
     }
 
     private function validated(Request $request): array

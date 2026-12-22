@@ -28,7 +28,7 @@ class UserController extends Controller
         $user->is_admin = true;
         $user->save();
 
-        return back()->with('status', "{$user->name} यांना admin प्रवेश दिला.");
+        return back()->with('status', __(':name यांना admin प्रवेश दिला.', ['name' => $user->name]));
     }
 
     public function updatePassword(Request $request, User $user): RedirectResponse
@@ -36,17 +36,17 @@ class UserController extends Controller
         $data = $request->validate(['password' => ['required', Password::min(10)]]);
         $user->forceFill(['password' => $data['password']])->save();
 
-        return back()->with('status', "{$user->name} यांचा पासवर्ड बदलला.");
+        return back()->with('status', __(':name यांचा पासवर्ड बदलला.', ['name' => $user->name]));
     }
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
         if ($user->is($request->user())) {
-            return back()->withErrors(['user' => 'आपण स्वतःचे खाते हटवू शकत नाही.']);
+            return back()->withErrors(['user' => __('आपण स्वतःचे खाते हटवू शकत नाही.')]);
         }
 
         $user->forceFill(['is_admin' => false])->save();
 
-        return back()->with('status', "{$user->name} यांचा admin प्रवेश काढला.");
+        return back()->with('status', __(':name यांचा admin प्रवेश काढला.', ['name' => $user->name]));
     }
 }

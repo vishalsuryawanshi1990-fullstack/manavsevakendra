@@ -32,9 +32,9 @@ class TransactionController extends Controller
 
         if ($request->query('export') === 'csv') {
             return $this->csv('ledger-'.$from->format('Ymd').'-'.$to->format('Ymd').'.csv',
-                ['दिनांक', 'प्रकार', 'वर्ग', 'रक्कम', 'पद्धत', 'संदर्भ', 'व्यक्ती / संस्था', 'तपशील'],
+                [__('दिनांक'), __('प्रकार'), __('वर्ग'), __('रक्कम'), __('पद्धत'), __('संदर्भ'), __('व्यक्ती / संस्था'), __('तपशील')],
                 $query->cursor()->map(fn (Transaction $t) => [
-                    $t->transaction_date->format('d-m-Y'), $t->type === 'income' ? 'जमा' : 'खर्च', $t->category, $t->amount,
+                    $t->transaction_date->format('d-m-Y'), $t->type === 'income' ? __('जमा') : __('खर्च'), $t->category, $t->amount,
                     $t->mode, $t->reference, $t->party_name, $t->description,
                 ])
             );
@@ -67,12 +67,12 @@ class TransactionController extends Controller
     {
         Transaction::query()->create($this->validated($request) + ['created_by' => $request->user()->id]);
 
-        return redirect()->route('admin.transactions.index')->with('status', 'हिशेब नोंद जतन झाली.');
+        return redirect()->route('admin.transactions.index')->with('status', __('हिशेब नोंद जतन झाली.'));
     }
 
     public function edit(Transaction $transaction): View
     {
-        abort_if($transaction->source_type !== null, 403, 'ऑनलाइन पेमेंटमधून आपोआप तयार झालेली नोंद बदलता येत नाही.');
+        abort_if($transaction->source_type !== null, 403, __('ऑनलाइन पेमेंटमधून आपोआप तयार झालेली नोंद बदलता येत नाही.'));
 
         return $this->form($transaction);
     }
@@ -82,7 +82,7 @@ class TransactionController extends Controller
         abort_if($transaction->source_type !== null, 403);
         $transaction->update($this->validated($request));
 
-        return redirect()->route('admin.transactions.index')->with('status', 'हिशेब नोंद अद्ययावत झाली.');
+        return redirect()->route('admin.transactions.index')->with('status', __('हिशेब नोंद अद्ययावत झाली.'));
     }
 
     public function destroy(Transaction $transaction): RedirectResponse
@@ -90,7 +90,7 @@ class TransactionController extends Controller
         abort_if($transaction->source_type !== null, 403);
         $transaction->delete();
 
-        return redirect()->route('admin.transactions.index')->with('status', 'हिशेब नोंद हटवली.');
+        return redirect()->route('admin.transactions.index')->with('status', __('हिशेब नोंद हटवली.'));
     }
 
     private function form(Transaction $transaction): View

@@ -76,16 +76,16 @@ class RegistrationController extends Controller
         if ($registration->status === 'approved' && $registration->registration_type === 'life_membership' && ! $registration->member) {
             $member = $erp->memberFromApplication($registration);
 
-            return back()->with('status', "नोंदणी मंजूर — सदस्य यादीत {$member->member_number} म्हणून जोडले.");
+            return back()->with('status', __('नोंदणी मंजूर — सदस्य यादीत :number म्हणून जोडले.', ['number' => $member->member_number]));
         }
 
-        return back()->with('status', 'नोंदणी अद्ययावत झाली.');
+        return back()->with('status', __('नोंदणी अद्ययावत झाली.'));
     }
 
     public function destroy(MembershipApplication $registration): RedirectResponse
     {
         $registration->delete();
 
-        return redirect()->route('admin.registrations.index')->with('status', 'नोंदणी हटवली.');
+        return redirect()->route('admin.registrations.index')->with('status', __('नोंदणी हटवली.'));
     }
 }

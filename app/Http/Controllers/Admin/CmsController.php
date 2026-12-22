@@ -33,12 +33,12 @@ class CmsController extends Controller
 
         if (json_last_error() !== JSON_ERROR_NONE || ! is_array($decoded)) {
             return back()
-                ->withErrors(['data_json' => 'अवैध JSON: '.json_last_error_msg()])
+                ->withErrors(['data_json' => __('अवैध JSON: ').json_last_error_msg()])
                 ->withInput();
         }
 
         $section->update(['data' => $decoded]);
 
-        return redirect()->route('admin.cms.edit', $section)->with('status', "'{$section->label}' अद्ययावत झाले.");
+        return redirect()->route('admin.cms.edit', $section)->with('status', __(':label अद्ययावत झाले.', ['label' => $section->label]));
     }
 }
