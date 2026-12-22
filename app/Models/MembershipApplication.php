@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class MembershipApplication extends Model
 {
@@ -60,6 +61,11 @@ class MembershipApplication extends Model
         'membership_fee' => 'decimal:2',
         'amount' => 'decimal:2',
     ];
+
+    public function member(): HasOne
+    {
+        return $this->hasOne(Member::class);
+    }
 
     public function isPaid(): bool
     {

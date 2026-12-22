@@ -29,6 +29,10 @@ class SettingController extends Controller
             'reg_society_number' => 'nullable|string|max:255',
             'life_membership_amount' => 'required|numeric|min:1',
             'donation_suggested_amounts' => 'nullable|string|max:255',
+            'notify_email' => 'nullable|email|max:255',
+            'org_phone' => 'nullable|string|max:50',
+            'org_email' => 'nullable|email|max:255',
+            'pan_80g' => 'nullable|string|max:255',
         ]);
 
         foreach ($validated as $key => $value) {

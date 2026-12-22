@@ -5,13 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\MembershipApplication;
 use App\Models\Setting;
+use App\Services\ErpService;
 use App\Services\RazorpayService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class MembershipApplicationController extends Controller
 {
-    public function store(Request $request, RazorpayService $razorpay)
+    public function store(Request $request, RazorpayService $razorpay, ErpService $erp)
     {
         $validated = $request->validate([
             'registration_type' => 'required|in:life_membership,donation',
@@ -70,6 +71,17 @@ class MembershipApplicationController extends Controller
 
         $application->application_number = sprintf('MSK-%s-%04d', now()->format('Y'), $application->id);
         $application->save();
+
+        $erp->alertOffice(
+            "नवीन ऑनलाइन अर्ज — {$application->application_number}",
+            implode("\n", [
+                'नाव: '.$application->full_name,
+                'प्रकार: '.($application->registration_type === 'life_membership' ? 'आजीव सदस्यत्व' : 'देणगी'),
+                'मोबाईल: '.$application->mobile,
+                'रक्कम: ₹'.number_format((float) $application->amount, 2),
+                'अर्ज पाहा: '.route('admin.registrations.show', $application),
+            ])
+        );
 
         $razorpayOrder = null;
 

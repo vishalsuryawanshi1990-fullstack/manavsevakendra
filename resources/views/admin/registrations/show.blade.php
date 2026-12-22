@@ -5,7 +5,12 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ $application->application_number }} — {{ $application->full_name }}</h2>
-        <a href="{{ route('admin.registrations.index') }}" class="btn btn-secondary btn-sm">&larr; यादीकडे परत</a>
+        <div class="actions">
+            @if ($application->member)
+                <a href="{{ route('admin.members.show', $application->member) }}" class="btn btn-primary btn-sm">सदस्य प्रोफाइल ({{ $application->member->member_number }})</a>
+            @endif
+            <a href="{{ route('admin.registrations.index') }}" class="btn btn-secondary btn-sm">&larr; यादीकडे परत</a>
+        </div>
     </div>
 
     <div class="card">
@@ -49,7 +54,7 @@
     <div class="card">
         <h3 style="margin-top:0;">पेमेंट तपशील</h3>
         <div class="detail-grid">
-            <div class="item"><div class="k">प्रकार</div><div class="v">{{ $application->registration_type === 'life_membership' ? 'आजीव सदस्यत्व (₹10,000)' : 'देणगी' }}</div></div>
+            <div class="item"><div class="k">प्रकार</div><div class="v">{{ $application->registration_type === 'life_membership' ? 'आजीव सदस्यत्व' : 'देणगी' }}</div></div>
             <div class="item"><div class="k">रक्कम</div><div class="v">₹{{ number_format($application->amount, 2) }}</div></div>
             <div class="item"><div class="k">पेमेंट स्थिती</div><div class="v"><span class="badge badge-{{ $application->payment_status }}">{{ $application->payment_status }}</span></div></div>
             <div class="item"><div class="k">Razorpay Order ID</div><div class="v">{{ $application->razorpay_order_id ?: '—' }}</div></div>
@@ -70,6 +75,9 @@
                         <option value="approved" @selected($application->status === 'approved')>Approved</option>
                         <option value="rejected" @selected($application->status === 'rejected')>Rejected</option>
                     </select>
+                    @if ($application->registration_type === 'life_membership' && ! $application->member)
+                        <p class="hint">"Approved" केल्यावर हा अर्जदार सदस्य यादीत आपोआप जोडला जाईल व त्यांना स्वागत ई-मेल जाईल.</p>
+                    @endif
                 </div>
                 <div class="field">
                     <label for="member_number">सदस्य क्रमांक</label>

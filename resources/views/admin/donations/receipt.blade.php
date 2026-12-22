@@ -1,0 +1,43 @@
+@extends('admin.layout')
+
+@section('title', 'पावती '.$donation->receipt_number)
+
+@section('content')
+    <div class="admin-topbar no-print">
+        <h2>देणगी पावती</h2>
+        <div class="actions">
+            <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm">&larr; देणग्या</a>
+            <button onclick="window.print()" class="btn btn-primary btn-sm">प्रिंट / PDF</button>
+        </div>
+    </div>
+
+    <div class="card" style="max-width:720px; border:2px solid var(--navy-900);">
+        <div style="text-align:center; border-bottom:2px solid var(--gold-500); padding-bottom:.75rem; margin-bottom:1rem;">
+            <h2 style="margin:0; color:var(--maroon-600);">मानव सेवा केंद्र</h2>
+            <div class="muted">{{ $org['address'] ?? '' }}</div>
+            <div class="muted">
+                @if (! empty($org['reg_trust_number'])) सार्व. विश्वस्त नों. क्र. {{ $org['reg_trust_number'] }} @endif
+                @if (! empty($org['reg_society_number'])) · संस्था नों. क्र. {{ $org['reg_society_number'] }} @endif
+            </div>
+            @if (! empty($org['pan_80g']))<div class="muted">{{ $org['pan_80g'] }}</div>@endif
+            <h3 style="margin:.75rem 0 0; letter-spacing:.1em;">देणगी पावती</h3>
+        </div>
+        <div class="detail-grid">
+            <div class="item"><div class="k">पावती क्रमांक</div><div class="v">{{ $donation->receipt_number }}</div></div>
+            <div class="item"><div class="k">दिनांक</div><div class="v">{{ ($donation->paid_at ?? $donation->created_at)->format('d-m-Y') }}</div></div>
+            <div class="item"><div class="k">देणगीदार</div><div class="v">{{ $donation->donor_name }}</div></div>
+            <div class="item"><div class="k">मोबाईल</div><div class="v">{{ $donation->mobile ?: '—' }}</div></div>
+            <div class="item"><div class="k">PAN</div><div class="v">{{ $donation->pan_number ?: '—' }}</div></div>
+            <div class="item"><div class="k">पद्धत</div><div class="v">{{ \App\Models\Donation::MODES[$donation->mode] ?? $donation->mode }} {{ $donation->razorpay_payment_id ? '('.$donation->razorpay_payment_id.')' : '' }}</div></div>
+            <div class="item"><div class="k">उद्देश</div><div class="v">{{ $donation->campaign?->title ?? 'सर्वसाधारण देणगी' }}</div></div>
+            @if ($donation->address)<div class="item"><div class="k">पत्ता</div><div class="v">{{ $donation->address }}</div></div>@endif
+        </div>
+        <div style="margin-top:1.5rem; padding:1rem; background:var(--gold-50); border-radius:.6rem; font-size:1.2rem; font-weight:800;">
+            रक्कम: ₹{{ number_format($donation->amount, 2) }}
+        </div>
+        <p style="margin-top:1.25rem;">आपल्या उदार देणगीबद्दल मानव सेवा केंद्र आपले मनःपूर्वक आभारी आहे.</p>
+        <div style="display:flex; justify-content:flex-end; margin-top:3rem;">
+            <div style="text-align:center; border-top:1px solid #94a3b8; padding-top:.35rem; min-width:200px;">अधिकृत स्वाक्षरी</div>
+        </div>
+    </div>
+@endsection

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\MembershipApplication;
+use App\Services\ErpService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -50,12 +51,16 @@ class RegistrationController extends Controller
         return view('admin.registrations.show', ['application' => $registration]);
     }
 
-    public function update(Request $request, MembershipApplication $registration): RedirectResponse
+    public function update(Request $request, MembershipApplication $registration, ErpService $erp): RedirectResponse
     {
         $validated = $request->validate([
             'status' => 'required|in:pending,approved,rejected',
             'rejection_reason' => 'nullable|string|max:255',
-            'member_number' => ['nullable', 'string', 'max:255', Rule::unique('membership_applications', 'member_number')->ignore($registration->id)],
+            'member_number' => [
+                'nullable', 'string', 'max:255',
+                Rule::unique('membership_applications', 'member_number')->ignore($registration->id),
+                Rule::unique('members', 'member_number')->ignore($registration->member?->id),
+            ],
             'membership_fee' => 'nullable|numeric|min:0',
             'receipt_number' => 'nullable|string|max:255',
             'board_resolution_number' => 'nullable|string|max:255',
@@ -63,7 +68,16 @@ class RegistrationController extends Controller
             'office_received_date' => 'nullable|date',
         ]);
 
-        $registration->update($validated);
+        // Office-only fields are deliberately not $fillable (so the public form can never set them),
+        // hence forceFill here rather than update().
+        $registration->forceFill($validated)->save();
+
+        // An approved life-membership application joins the member register (once).
+        if ($registration->status === 'approved' && $registration->registration_type === 'life_membership' && ! $registration->member) {
+            $member = $erp->memberFromApplication($registration);
+
+            return back()->with('status', "नोंदणी मंजूर — सदस्य यादीत {$member->member_number} म्हणून जोडले.");
+        }
 
         return back()->with('status', 'नोंदणी अद्ययावत झाली.');
     }

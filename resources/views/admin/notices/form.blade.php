@@ -1,0 +1,30 @@
+@extends('admin.layout')
+
+@section('title', 'नवीन सूचना')
+
+@section('content')
+    <div class="admin-topbar">
+        <h2>नवीन सूचना पाठवा</h2>
+        <a href="{{ route('admin.notices.index') }}" class="btn btn-secondary btn-sm">&larr; परत</a>
+    </div>
+
+    <form method="POST" action="{{ route('admin.notices.store') }}" onsubmit="return document.getElementById('send_email').checked ? confirm('निवडलेल्या सर्व सदस्यांना आत्ता ई-मेल जाईल. पुढे जायचे?') : true;">
+        @csrf
+        <div class="card">
+            <div class="field"><label>शीर्षक *</label><input type="text" name="title" value="{{ old('title') }}" required placeholder="उदा. वार्षिक सर्वसाधारण सभा — २६ जानेवारी" /></div>
+            <div class="field"><label>संदेश *</label><textarea name="body" rows="8" required>{{ old('body') }}</textarea></div>
+            <div class="field"><label>लिंक (ऐच्छिक — उदा. देणगी मोहीम, Google Meet, फॉर्म)</label><input type="url" name="link" value="{{ old('link') }}" /></div>
+            <div class="field"><label>कोणाला *</label>
+                <select name="audience">
+                    @foreach (\App\Models\Notice::AUDIENCES as $k => $v)
+                        <option value="{{ $k }}" @selected(old('audience', $notice->audience) === $k)>{{ $v }} @if ($k !== 'public_only')({{ $audienceCounts[$k] }})@endif</option>
+                    @endforeach
+                </select>
+            </div>
+            <label class="check"><input type="checkbox" id="send_email" name="send_email" value="1" @checked(old('send_email', $notice->send_email)) /> निवडलेल्या सदस्यांना ई-मेल पाठवा</label>
+            <label class="check"><input type="checkbox" name="show_on_website" value="1" @checked(old('show_on_website', $notice->show_on_website)) /> वेबसाईट सूचना फलकावर दाखवा</label>
+            <p class="hint">जतन केल्यानंतर पुढील पानावर प्रत्येक सदस्यासाठी एक-क्लिक WhatsApp संदेश लिंक मिळेल.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">प्रसिद्ध करा</button>
+    </form>
+@endsection

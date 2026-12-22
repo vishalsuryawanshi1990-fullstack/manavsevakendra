@@ -168,16 +168,42 @@ If the account's default `php`/`composer` on `PATH` resolve to an older version 
 `deploy.sh` auto-detects and prefers a versioned `php83`/`php8.3` binary if one exists; override with a
 `PHP_BIN` env var if your host names it differently.
 
-## Admin panel (`/admin`)
+## Admin panel (`/admin`) — organisation ERP
 
-- **डॅशबोर्ड** — counts by registration type/payment status and amount collected
-- **नोंदणी अर्ज** — full CRUD on submissions: filter/search, view every field (including uploaded photo),
-  and update office-only fields (status, member number, receipt number, board resolution, etc.); deletable
-- **वेबसाईट CMS** — edit the JSON behind every repeatable homepage section (institutions, stats, journey,
-  floor plans, facilities, gallery, FAQ, ...) — changes appear on the site within ~30 seconds, no redeploy
-- **सेटिंग्स व पेमेंट** — edit the life-membership fee package, suggested donation amounts, hero/mission text,
-  and organization address/registration numbers. Razorpay keys are intentionally **not** editable here — they
-  stay in `.env` only, so they're never exposed through a web form.
+Everything is managed from one panel, grouped in the sidebar:
+
+| Section | What it does |
+|---|---|
+| **डॅशबोर्ड** | Members, office-bearers, activities, beneficiaries, donations, this financial year's income/expense, quick actions |
+| **ऑनलाइन नोंदणी अर्ज** | Online applications from the website. Setting a life-membership application to **Approved** automatically creates the member (auto member no. `MSK-M-YYYY-NNNN`) and emails them a welcome |
+| **सदस्य यादी** | Member register: add/edit offline members, type (life/annual/honorary/volunteer), active/inactive, notification opt-outs, photo, donation history, CSV export |
+| **कार्यकारी मंडळ** | Executive / trustee / advisory body: designation, term dates, former office-bearers, link to a member, shown on the website via `/api/body` |
+| **सामाजिक कार्य** | Social-work activity log: category, date, place, beneficiaries, volunteers, spend, photo, publish to website; "+ खर्च" posts its cost to the ledger |
+| **देणगी मोहीम / लिंक** | Create donation campaigns → shareable link `/donate/{slug}` (Razorpay checkout, goal progress bar, WhatsApp/Facebook preview tags), one-click share buttons and a QR code. `/donate` is the general donation link |
+| **देणग्या व पावत्या** | All donations (online + offline cash/cheque/bank/UPI entry), auto receipt numbers `MSK-D-YYYY-NNNN`, printable receipt, CSV export |
+| **जमा-खर्च हिशेब** | Income/expense ledger, defaulting to the current financial year (Apr–Mar), category summary, CSV export. Every verified online payment (membership or donation) and every offline donation is posted automatically; those auto entries are locked |
+| **सूचना / नोटिफिकेशन** | Send a notice to active members / all members / the executive body by email, publish it on the website notice board (`/api/notices`), and get a one-click WhatsApp message link per member |
+| **सोशल मीडिया लिंक** | Manage Facebook/Instagram/YouTube/WhatsApp/... links (`/api/social-links`), plus a share-button generator for any URL |
+| **वेबसाईट CMS / सेटिंग्स** | As before. Settings now also hold the office phone/email, PAN/80G line printed on receipts, and the email address that gets alerts for new applications and donations |
+| **Admin वापरकर्ते** | Add/remove admin accounts, reset passwords |
+
+**Email**: welcome emails, donation receipts, notices and office alerts go through Laravel Mail. Set `MAIL_MAILER=smtp`
+and the `MAIL_*` values in the server `.env` (e.g. Hostinger SMTP). With the default `MAIL_MAILER=log` nothing is
+actually sent. Mail errors are logged and never break the action that triggered them.
+
+**WhatsApp**: there's no paid WhatsApp API; notices produce `wa.me` click-to-send links (and a "share to group" link).
+
+### Public API for the Next.js site
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/activities`, `/api/activities/{slug}` | Published social-work activities |
+| `GET /api/body` | Current office-bearers marked "show on website" (no phone/email) |
+| `GET /api/notices` | Latest website notices |
+| `GET /api/social-links` | Active social media links |
+| `GET /api/campaigns`, `/api/campaigns/{slug}` | Open campaigns with raised/goal and recent (non-anonymous) donors |
+| `GET /api/stats` | Active members, activities, beneficiaries, volunteers |
+| `POST /api/donations`, `/api/donations/verify` | Same donation flow as the `/donate` page, for a Next.js donate form |
 
 ## The two registration forms
 
@@ -200,6 +226,7 @@ can never mark a payment as successful.
 - The logo, building illustration, and campus illustrations are hand-recreated SVGs; the home banner uses
   your real campus master-plan image (`frontend/public/images/home-banner.png`).
 - No admin roles/permissions beyond a single `is_admin` flag — every admin account can do everything.
+- The Next.js site doesn't yet consume the new `/api/activities`, `/api/body`, `/api/notices`, `/api/social-links` endpoints.
 - The office-use section on the public forms is shown (for visual fidelity with the paper form) but disabled
   — applicants can't self-approve membership.
 - Verified locally end-to-end: migrations + seeders run cleanly, `npm run build` compiles with and without

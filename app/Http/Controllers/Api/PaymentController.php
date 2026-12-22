@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\MembershipApplication;
+use App\Services\ErpService;
 use App\Services\RazorpayService;
 use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
-    public function verify(Request $request, RazorpayService $razorpay)
+    public function verify(Request $request, RazorpayService $razorpay, ErpService $erp)
     {
         $validated = $request->validate([
             'application_id' => 'required|integer|exists:membership_applications,id',
@@ -41,6 +42,12 @@ class PaymentController extends Controller
         $application->razorpay_payment_id = $validated['razorpay_payment_id'];
         $application->razorpay_signature = $validated['razorpay_signature'];
         $application->save();
+
+        $erp->recordIncome($application);
+        $erp->alertOffice(
+            "ऑनलाइन पेमेंट प्राप्त — {$application->application_number}",
+            "{$application->full_name} यांचे ₹".number_format((float) $application->amount, 2)." पेमेंट यशस्वी झाले.\nमोबाईल: {$application->mobile}"
+        );
 
         return response()->json([
             'verified' => true,

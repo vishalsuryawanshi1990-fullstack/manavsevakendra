@@ -64,6 +64,29 @@
             </div>
         </div>
 
+        <div class="card">
+            <h3 style="margin-top:0;">संपर्क, पावती व सूचना</h3>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="org_phone">संस्थेचा फोन</label>
+                    <input type="text" id="org_phone" name="org_phone" value="{{ old('org_phone', $settings['org_phone']->value ?? '') }}" />
+                </div>
+                <div class="field">
+                    <label for="org_email">संस्थेचा ई-मेल</label>
+                    <input type="email" id="org_email" name="org_email" value="{{ old('org_email', $settings['org_email']->value ?? '') }}" />
+                </div>
+                <div class="field">
+                    <label for="pan_80g">PAN / 80G नोंदणी (देणगी पावतीवर छापले जाते)</label>
+                    <input type="text" id="pan_80g" name="pan_80g" value="{{ old('pan_80g', $settings['pan_80g']->value ?? '') }}" />
+                </div>
+                <div class="field">
+                    <label for="notify_email">नवीन अर्ज / देणगीची सूचना या ई-मेलवर पाठवा</label>
+                    <input type="email" id="notify_email" name="notify_email" value="{{ old('notify_email', $settings['notify_email']->value ?? '') }}" placeholder="{{ config('admin.email') }}" />
+                </div>
+            </div>
+            <p class="hint">ई-मेल पाठवण्यासाठी सर्व्हरच्या .env मध्ये MAIL_MAILER=smtp व MAIL_* सेटिंग्स आवश्यक आहेत.</p>
+        </div>
+
         <button type="submit" class="btn btn-primary">सर्व सेटिंग्स जतन करा</button>
     </form>
 @endsection
