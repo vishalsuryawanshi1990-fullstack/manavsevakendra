@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ $member->exists ? $member->full_name.__(' — संपादन') : __('नवीन सदस्य') }}</h2>
-        <a href="{{ $member->exists ? route('admin.members.show', $member) : route('admin.members.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('परत') }}</a>
+        <a href="{{ $member->exists ? route('admin.members.show', $member) : route('admin.members.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('परत') }}</a>
     </div>
 
     <form method="POST" enctype="multipart/form-data" action="{{ $member->exists ? route('admin.members.update', $member) : route('admin.members.store') }}">
@@ -55,6 +55,6 @@
             <label class="check"><input type="checkbox" name="notify_whatsapp" value="1" @checked(old('notify_whatsapp', $member->notify_whatsapp)) /> {{ __('व्हॉट्सअॅप सूचना यादीत समाविष्ट करा') }}</label>
         </div>
 
-        <button type="submit" class="btn btn-primary">{{ __('जतन करा') }}</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('जतन करा') }}</button>
     </form>
 @endsection

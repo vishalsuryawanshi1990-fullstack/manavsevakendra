@@ -3,7 +3,7 @@
 @php($encText = rawurlencode($text))
 <div class="share-box">
     <input type="text" readonly value="{{ $url }}" id="share-{{ md5($url) }}" onclick="this.select()" />
-    <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('share-{{ md5($url) }}').value); this.textContent='{{ __('कॉपी झाले ✓') }}'">{{ __('लिंक कॉपी') }}</button>
+    <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('share-{{ md5($url) }}').value); this.textContent='{{ __('कॉपी झाले ✓') }}'"><x-icon name="copy" />{{ __('लिंक कॉपी') }}</button>
 </div>
 <div class="share-buttons">
     <a class="sh-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text={{ $encText }}%0A{{ $enc }}">WhatsApp</a>

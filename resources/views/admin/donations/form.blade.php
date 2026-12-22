@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ __('ऑफलाइन देणगी नोंद (रोख / धनादेश / बँक / UPI)') }}</h2>
-        <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('परत') }}</a>
+        <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('परत') }}</a>
     </div>
 
     <form method="POST" action="{{ route('admin.donations.store') }}">
@@ -46,6 +46,6 @@
             </div>
             <p class="hint">{{ __('जतन केल्यावर पावती क्रमांक आपोआप दिला जाईल व जमा-खर्च हिशेबात "देणगी" म्हणून नोंद होईल.') }}</p>
         </div>
-        <button type="submit" class="btn btn-primary">{{ __('जतन करा व पावती तयार करा') }}</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('जतन करा व पावती तयार करा') }}</button>
     </form>
 @endsection

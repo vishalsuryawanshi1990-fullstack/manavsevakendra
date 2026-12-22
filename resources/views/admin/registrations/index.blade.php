@@ -26,8 +26,8 @@
             <option value="approved" @selected(($filters['status'] ?? '') === 'approved')>Approved</option>
             <option value="rejected" @selected(($filters['status'] ?? '') === 'rejected')>Rejected</option>
         </select>
-        <button type="submit" class="btn btn-primary btn-sm">{{ __('फिल्टर करा') }}</button>
-        <a href="{{ route('admin.registrations.index') }}" class="btn btn-secondary btn-sm">{{ __('रीसेट') }}</a>
+        <button type="submit" class="btn btn-primary btn-sm"><x-icon name="filter" />{{ __('फिल्टर करा') }}</button>
+        <a href="{{ route('admin.registrations.index') }}" class="btn btn-secondary btn-sm"><x-icon name="reset" />{{ __('रीसेट') }}</a>
     </form>
 
     <div class="card">
@@ -56,7 +56,7 @@
                         <td><span class="badge badge-{{ $app->payment_status }}">{{ $app->payment_status }}</span></td>
                         <td><span class="badge badge-{{ $app->status }}">{{ $app->status }}</span></td>
                         <td>{{ $app->created_at->format('d-M-Y') }}</td>
-                        <td><a href="{{ route('admin.registrations.show', $app) }}" class="btn btn-secondary btn-sm">{{ __('पहा') }}</a></td>
+                        <td><a href="{{ route('admin.registrations.show', $app) }}" class="btn btn-secondary btn-sm"><x-icon name="eye" />{{ __('पहा') }}</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="9">{{ __('कोणतेही अर्ज सापडले नाहीत.') }}</td></tr>

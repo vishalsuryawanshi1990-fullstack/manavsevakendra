@@ -221,3 +221,27 @@ input[type=url], input[type=file], input[type=tel] { width: 100%; padding: .55re
 .login-card .locale-switch { border-color: #cbd5e1; display: flex; width: max-content; margin: 0 auto 1rem; }
 .login-card .locale-switch a { color: var(--navy-700); }
 .login-card .locale-switch a.on { color: #fff; }
+
+/* ---- Icons ---- */
+.icon { width: 1.05em; height: 1.05em; flex-shrink: 0; vertical-align: -0.15em; }
+.btn .icon { width: 1.1em; height: 1.1em; }
+.btn-sm .icon { width: 1em; height: 1em; }
+
+.admin-nav a { display: flex; align-items: center; gap: .65rem; border-left: 3px solid transparent; }
+.admin-nav a .icon { width: 18px; height: 18px; opacity: .8; }
+.admin-nav a.active { border-left-color: var(--gold-500); }
+.admin-nav a.active .icon, .admin-nav a:hover .icon { opacity: 1; color: var(--gold-200); }
+
+.stat-card { position: relative; }
+.stat-card .stat-icon { display: block; width: 26px; height: 26px; margin: 0 auto .5rem; opacity: .85; color: var(--gold-200); }
+.stat-card.light .stat-icon { color: var(--gold-500); }
+.stat-card.green .stat-icon, .stat-card.maroon .stat-icon { color: #fff; }
+
+.sh-instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.sh-youtube { background: #ff0000; }
+.sh-website, .sh-other { background: var(--navy-700); }
+
+@media (max-width: 900px) {
+  .admin-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .25rem; }
+  .nav-heading { grid-column: 1 / -1; }
+}

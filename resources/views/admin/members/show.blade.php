@@ -6,8 +6,8 @@
     <div class="admin-topbar">
         <h2>{{ $member->member_number }} — {{ $member->full_name }}</h2>
         <div class="actions">
-            <a href="{{ route('admin.members.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('यादी') }}</a>
-            <a href="{{ route('admin.members.edit', $member) }}" class="btn btn-primary btn-sm">{{ __('संपादन') }}</a>
+            <a href="{{ route('admin.members.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('यादी') }}</a>
+            <a href="{{ route('admin.members.edit', $member) }}" class="btn btn-primary btn-sm"><x-icon name="pencil" />{{ __('संपादन') }}</a>
         </div>
     </div>
 
@@ -54,6 +54,6 @@
 
     <form method="POST" action="{{ route('admin.members.destroy', $member) }}" onsubmit="return confirm('{{ __('हा सदस्य कायमचा हटवायचा?') }}');">
         @csrf @method('DELETE')
-        <button class="btn btn-danger btn-sm">{{ __('सदस्य हटवा') }}</button>
+        <button class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('सदस्य हटवा') }}</button>
     </form>
 @endsection

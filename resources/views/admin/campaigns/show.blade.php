@@ -6,9 +6,9 @@
     <div class="admin-topbar">
         <h2>{{ $campaign->title }}</h2>
         <div class="actions">
-            <a href="{{ route('admin.campaigns.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('सर्व मोहीम') }}</a>
-            <a href="{{ route('admin.donations.create', ['campaign' => $campaign->id]) }}" class="btn btn-secondary btn-sm">{{ __('+ ऑफलाइन देणगी') }}</a>
-            <a href="{{ route('admin.campaigns.edit', $campaign) }}" class="btn btn-primary btn-sm">{{ __('संपादन') }}</a>
+            <a href="{{ route('admin.campaigns.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('सर्व मोहीम') }}</a>
+            <a href="{{ route('admin.donations.create', ['campaign' => $campaign->id]) }}" class="btn btn-secondary btn-sm"><x-icon name="plus" />{{ __('ऑफलाइन देणगी') }}</a>
+            <a href="{{ route('admin.campaigns.edit', $campaign) }}" class="btn btn-primary btn-sm"><x-icon name="pencil" />{{ __('संपादन') }}</a>
         </div>
     </div>
 
@@ -30,10 +30,10 @@
     </div>
 
     <div class="stat-grid">
-        <div class="stat-card green"><div class="value">₹{{ number_format($raised) }}</div><div class="label">{{ __('जमा') }}</div></div>
-        <div class="stat-card"><div class="value">{{ $campaign->goal_amount ? '₹'.number_format($campaign->goal_amount) : '—' }}</div><div class="label">{{ __('उद्दिष्ट') }}</div></div>
-        <div class="stat-card light"><div class="value">{{ $pct !== null ? $pct.'%' : '—' }}</div><div class="label">{{ __('प्रगती') }}</div></div>
-        <div class="stat-card light"><div class="value">{{ optional($campaign->ends_on)->format('d-M-Y') ?: '—' }}</div><div class="label">{{ __('शेवटची तारीख') }}</div></div>
+        <div class="stat-card green"><x-icon name="rupee" class="stat-icon" /><div class="value">₹{{ number_format($raised) }}</div><div class="label">{{ __('जमा') }}</div></div>
+        <div class="stat-card"><x-icon name="check" class="stat-icon" /><div class="value">{{ $campaign->goal_amount ? '₹'.number_format($campaign->goal_amount) : '—' }}</div><div class="label">{{ __('उद्दिष्ट') }}</div></div>
+        <div class="stat-card light"><x-icon name="trending-up" class="stat-icon" /><div class="value">{{ $pct !== null ? $pct.'%' : '—' }}</div><div class="label">{{ __('प्रगती') }}</div></div>
+        <div class="stat-card light"><x-icon name="clock" class="stat-icon" /><div class="value">{{ optional($campaign->ends_on)->format('d-M-Y') ?: '—' }}</div><div class="label">{{ __('शेवटची तारीख') }}</div></div>
     </div>
 
     <div class="card">
@@ -49,7 +49,7 @@
                         <td>₹{{ number_format($d->amount) }}</td>
                         <td>{{ __(\App\Models\Donation::MODES[$d->mode] ?? $d->mode) }}</td>
                         <td><span class="badge badge-{{ $d->payment_status }}">{{ $d->payment_status }}</span></td>
-                        <td>@if ($d->payment_status === 'paid')<a class="btn btn-secondary btn-sm" href="{{ route('admin.donations.receipt', $d) }}">{{ __('पावती') }}</a>@endif</td>
+                        <td>@if ($d->payment_status === 'paid')<a class="btn btn-secondary btn-sm" href="{{ route('admin.donations.receipt', $d) }}"><x-icon name="receipt" />{{ __('पावती') }}</a>@endif</td>
                     </tr>
                 @empty
                     <tr><td colspan="7">{{ __('अद्याप देणगी नाही.') }}</td></tr>

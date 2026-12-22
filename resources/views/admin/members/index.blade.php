@@ -6,8 +6,8 @@
     <div class="admin-topbar">
         <h2>{{ __('सदस्य यादी') }} <span class="muted">({{ $counts['active'] }} {{ __('सक्रिय ·') }} {{ $counts['inactive'] }} {{ __('निष्क्रिय)') }}</span></h2>
         <div class="actions">
-            <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="btn btn-secondary btn-sm">CSV / Excel</a>
-            <a href="{{ route('admin.members.create') }}" class="btn btn-primary btn-sm">{{ __('+ नवीन सदस्य') }}</a>
+            <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="btn btn-secondary btn-sm"><x-icon name="download" />CSV / Excel</a>
+            <a href="{{ route('admin.members.create') }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('नवीन सदस्य') }}</a>
         </div>
     </div>
 
@@ -24,8 +24,8 @@
             <option value="active" @selected(($filters['status'] ?? '') === 'active')>{{ __('सक्रिय') }}</option>
             <option value="inactive" @selected(($filters['status'] ?? '') === 'inactive')>{{ __('निष्क्रिय') }}</option>
         </select>
-        <button type="submit" class="btn btn-primary btn-sm">{{ __('फिल्टर करा') }}</button>
-        <a href="{{ route('admin.members.index') }}" class="btn btn-secondary btn-sm">{{ __('रीसेट') }}</a>
+        <button type="submit" class="btn btn-primary btn-sm"><x-icon name="filter" />{{ __('फिल्टर करा') }}</button>
+        <a href="{{ route('admin.members.index') }}" class="btn btn-secondary btn-sm"><x-icon name="reset" />{{ __('रीसेट') }}</a>
     </form>
 
     <div class="card">
@@ -44,7 +44,7 @@
                         <td>{{ $m->district }}</td>
                         <td>{{ optional($m->joined_on)->format('d-M-Y') }}</td>
                         <td><span class="badge badge-{{ $m->status }}">{{ $m->status === 'active' ? __('सक्रिय') : __('निष्क्रिय') }}</span></td>
-                        <td><a href="{{ route('admin.members.show', $m) }}" class="btn btn-secondary btn-sm">{{ __('पहा') }}</a></td>
+                        <td><a href="{{ route('admin.members.show', $m) }}" class="btn btn-secondary btn-sm"><x-icon name="eye" />{{ __('पहा') }}</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="9">{{ __('अद्याप सदस्य नाहीत. ऑनलाइन अर्ज "Approved" केल्यावर सदस्य आपोआप इथे जोडले जातात.') }}</td></tr>

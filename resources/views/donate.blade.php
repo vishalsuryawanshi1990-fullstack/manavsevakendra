@@ -21,7 +21,7 @@
     <meta property="og:type" content="website" />
     @if ($image)<meta property="og:image" content="{{ $image }}" />@endif
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ asset('admin.css') }}" />
+    <link rel="stylesheet" href="{{ asset('admin.css') }}?v={{ @filemtime(public_path('admin.css')) }}" />
     <style>
         body { background: var(--cream); }
         .wrap { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }

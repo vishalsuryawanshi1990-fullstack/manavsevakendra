@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ $notice->title }}</h2>
-        <a href="{{ route('admin.notices.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('सर्व सूचना') }}</a>
+        <a href="{{ route('admin.notices.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('सर्व सूचना') }}</a>
     </div>
 
     <div class="card">
@@ -18,10 +18,10 @@
         @if ($notice->link)<p><a href="{{ $notice->link }}" target="_blank" rel="noopener">{{ $notice->link }}</a></p>@endif
         <div class="actions" style="margin-top:1rem;">
             @if ($notice->audience !== 'public_only')
-                <form method="POST" action="{{ route('admin.notices.resend', $notice) }}" class="inline" onsubmit="return confirm('{{ __('सर्वांना पुन्हा ई-मेल पाठवायचा?') }}');">@csrf<button class="btn btn-secondary btn-sm">{{ __('ई-मेल पुन्हा पाठवा') }}</button></form>
+                <form method="POST" action="{{ route('admin.notices.resend', $notice) }}" class="inline" onsubmit="return confirm('{{ __('सर्वांना पुन्हा ई-मेल पाठवायचा?') }}');">@csrf<button class="btn btn-secondary btn-sm"><x-icon name="send" />{{ __('ई-मेल पुन्हा पाठवा') }}</button></form>
             @endif
-            <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text={{ rawurlencode($text) }}">{{ __('WhatsApp ग्रुपवर शेअर') }}</a>
-            <form method="POST" action="{{ route('admin.notices.destroy', $notice) }}" class="inline" onsubmit="return confirm('{{ __('सूचना हटवायची?') }}');">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">{{ __('हटवा') }}</button></form>
+            <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text={{ rawurlencode($text) }}"><x-icon name="message" />{{ __('WhatsApp ग्रुपवर शेअर') }}</a>
+            <form method="POST" action="{{ route('admin.notices.destroy', $notice) }}" class="inline" onsubmit="return confirm('{{ __('सूचना हटवायची?') }}');">@csrf @method('DELETE')<button class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('हटवा') }}</button></form>
         </div>
     </div>
 
@@ -36,7 +36,7 @@
                         <tr>
                             <td>{{ $r['name'] }}</td>
                             <td>+{{ $r['whatsapp'] }}</td>
-                            <td><a class="btn btn-sm sh-whatsapp" style="color:#fff;" target="_blank" rel="noopener" href="{{ $r['wa_link'] }}" onclick="this.style.opacity=.45">{{ __('WhatsApp पाठवा') }}</a></td>
+                            <td><a class="btn btn-sm sh-whatsapp" style="color:#fff;" target="_blank" rel="noopener" href="{{ $r['wa_link'] }}" onclick="this.style.opacity=.45"><x-icon name="message" />{{ __('WhatsApp पाठवा') }}</a></td>
                         </tr>
                     @endforeach
                 </tbody>

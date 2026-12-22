@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ $campaign->exists ? __('मोहीम संपादन') : __('नवीन देणगी मोहीम') }}</h2>
-        <a href="{{ $campaign->exists ? route('admin.campaigns.show', $campaign) : route('admin.campaigns.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('परत') }}</a>
+        <a href="{{ $campaign->exists ? route('admin.campaigns.show', $campaign) : route('admin.campaigns.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('परत') }}</a>
     </div>
 
     <form method="POST" enctype="multipart/form-data" action="{{ $campaign->exists ? route('admin.campaigns.update', $campaign) : route('admin.campaigns.store') }}">
@@ -26,13 +26,13 @@
             </div>
             <label class="check"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $campaign->is_active)) /> {{ __('मोहीम सुरू (देणग्या स्वीकारा)') }}</label>
         </div>
-        <button type="submit" class="btn btn-primary">{{ __('जतन करा') }}</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('जतन करा') }}</button>
     </form>
 
     @if ($campaign->exists)
         <form method="POST" action="{{ route('admin.campaigns.destroy', $campaign) }}" style="margin-top:1rem;" onsubmit="return confirm('{{ __('ही मोहीम हटवायची?') }}');">
             @csrf @method('DELETE')
-            <button class="btn btn-danger btn-sm">{{ __('हटवा') }}</button>
+            <button class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('हटवा') }}</button>
         </form>
     @endif
 @endsection

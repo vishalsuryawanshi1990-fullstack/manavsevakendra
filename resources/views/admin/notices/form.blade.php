@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ __('नवीन सूचना पाठवा') }}</h2>
-        <a href="{{ route('admin.notices.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('परत') }}</a>
+        <a href="{{ route('admin.notices.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('परत') }}</a>
     </div>
 
     <form method="POST" action="{{ route('admin.notices.store') }}" onsubmit="return document.getElementById('send_email').checked ? confirm('{{ __('निवडलेल्या सर्व सदस्यांना आत्ता ई-मेल जाईल. पुढे जायचे?') }}') : true;">
@@ -25,6 +25,6 @@
             <label class="check"><input type="checkbox" name="show_on_website" value="1" @checked(old('show_on_website', $notice->show_on_website)) /> {{ __('वेबसाईट सूचना फलकावर दाखवा') }}</label>
             <p class="hint">{{ __('जतन केल्यानंतर पुढील पानावर प्रत्येक सदस्यासाठी एक-क्लिक WhatsApp संदेश लिंक मिळेल.') }}</p>
         </div>
-        <button type="submit" class="btn btn-primary">{{ __('प्रसिद्ध करा') }}</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="send" />{{ __('प्रसिद्ध करा') }}</button>
     </form>
 @endsection

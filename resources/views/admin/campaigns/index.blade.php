@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ __('देणगी मोहीम व शेअर लिंक') }}</h2>
-        <a href="{{ route('admin.campaigns.create') }}" class="btn btn-primary btn-sm">{{ __('+ नवीन मोहीम') }}</a>
+        <a href="{{ route('admin.campaigns.create') }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('नवीन मोहीम') }}</a>
     </div>
 
     <div class="card">
@@ -27,7 +27,7 @@
                         <td>@if ($pct !== null)<div class="progress"><span style="width:{{ $pct }}%"></span></div><span class="muted">{{ $pct }}%</span>@endif</td>
                         <td>{{ $c->donors }}</td>
                         <td><span class="badge badge-{{ $c->isOpen() ? 'active' : 'closed' }}">{{ $c->isOpen() ? __('सुरू') : __('बंद') }}</span></td>
-                        <td><a href="{{ route('admin.campaigns.show', $c) }}" class="btn btn-secondary btn-sm">{{ __('शेअर / तपशील') }}</a></td>
+                        <td><a href="{{ route('admin.campaigns.show', $c) }}" class="btn btn-secondary btn-sm"><x-icon name="share" />{{ __('शेअर / तपशील') }}</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="7">{{ __('अद्याप मोहीम नाही. उदा. "शालेय साहित्य वाटप २०२७" अशी मोहीम तयार करून लिंक शेअर करा.') }}</td></tr>

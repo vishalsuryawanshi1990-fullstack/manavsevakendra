@@ -5,14 +5,14 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ __('सामाजिक कार्य / उपक्रम') }}</h2>
-        <a href="{{ route('admin.activities.create') }}" class="btn btn-primary btn-sm">{{ __('+ नवीन उपक्रम') }}</a>
+        <a href="{{ route('admin.activities.create') }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('नवीन उपक्रम') }}</a>
     </div>
 
     <div class="stat-grid">
-        <div class="stat-card"><div class="value">{{ $totals->cnt }}</div><div class="label">{{ __('उपक्रम') }}</div></div>
-        <div class="stat-card green"><div class="value">{{ number_format($totals->ben) }}</div><div class="label">{{ __('लाभार्थी') }}</div></div>
-        <div class="stat-card"><div class="value">{{ number_format($totals->vol) }}</div><div class="label">{{ __('स्वयंसेवक') }}</div></div>
-        <div class="stat-card maroon"><div class="value">₹{{ number_format($totals->exp) }}</div><div class="label">{{ __('खर्च') }}</div></div>
+        <div class="stat-card"><x-icon name="sprout" class="stat-icon" /><div class="value">{{ $totals->cnt }}</div><div class="label">{{ __('उपक्रम') }}</div></div>
+        <div class="stat-card green"><x-icon name="heart" class="stat-icon" /><div class="value">{{ number_format($totals->ben) }}</div><div class="label">{{ __('लाभार्थी') }}</div></div>
+        <div class="stat-card"><x-icon name="hand" class="stat-icon" /><div class="value">{{ number_format($totals->vol) }}</div><div class="label">{{ __('स्वयंसेवक') }}</div></div>
+        <div class="stat-card maroon"><x-icon name="trending-down" class="stat-icon" /><div class="value">₹{{ number_format($totals->exp) }}</div><div class="label">{{ __('खर्च') }}</div></div>
     </div>
 
     <form method="GET" class="filters card">
@@ -23,8 +23,8 @@
             @endforeach
         </select>
         <input type="number" name="year" placeholder="{{ __('वर्ष') }}" value="{{ $filters['year'] ?? '' }}" />
-        <button type="submit" class="btn btn-primary btn-sm">{{ __('फिल्टर करा') }}</button>
-        <a href="{{ route('admin.activities.index') }}" class="btn btn-secondary btn-sm">{{ __('रीसेट') }}</a>
+        <button type="submit" class="btn btn-primary btn-sm"><x-icon name="filter" />{{ __('फिल्टर करा') }}</button>
+        <a href="{{ route('admin.activities.index') }}" class="btn btn-secondary btn-sm"><x-icon name="reset" />{{ __('रीसेट') }}</a>
     </form>
 
     <div class="card">
@@ -42,8 +42,8 @@
                         <td>₹{{ number_format($a->expense) }}</td>
                         <td><span class="badge badge-{{ $a->status }}">{{ __(\App\Models\Activity::STATUSES[$a->status] ?? $a->status) }}</span></td>
                         <td class="actions">
-                            <a href="{{ route('admin.activities.edit', $a) }}" class="btn btn-secondary btn-sm">{{ __('संपादन') }}</a>
-                            <a href="{{ route('admin.transactions.create', ['type' => 'expense', 'activity' => $a->id]) }}" class="btn btn-secondary btn-sm" title="{{ __('या उपक्रमाचा खर्च हिशेबात नोंदवा') }}">{{ __('+ खर्च') }}</a>
+                            <a href="{{ route('admin.activities.edit', $a) }}" class="btn btn-secondary btn-sm"><x-icon name="pencil" />{{ __('संपादन') }}</a>
+                            <a href="{{ route('admin.transactions.create', ['type' => 'expense', 'activity' => $a->id]) }}" class="btn btn-secondary btn-sm" title="{{ __('या उपक्रमाचा खर्च हिशेबात नोंदवा') }}"><x-icon name="plus" />{{ __('खर्च') }}</a>
                         </td>
                     </tr>
                 @empty

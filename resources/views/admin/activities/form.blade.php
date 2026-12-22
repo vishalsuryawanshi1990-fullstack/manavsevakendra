@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ $activity->exists ? __('उपक्रम संपादन') : __('नवीन सामाजिक उपक्रम') }}</h2>
-        <a href="{{ route('admin.activities.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('परत') }}</a>
+        <a href="{{ route('admin.activities.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('परत') }}</a>
     </div>
 
     <form method="POST" enctype="multipart/form-data" action="{{ $activity->exists ? route('admin.activities.update', $activity) : route('admin.activities.store') }}">
@@ -38,13 +38,13 @@
             </div>
             <label class="check"><input type="checkbox" name="is_published" value="1" @checked(old('is_published', $activity->is_published)) /> {{ __('वेबसाईटवर प्रकाशित करा') }}</label>
         </div>
-        <button type="submit" class="btn btn-primary">{{ __('जतन करा') }}</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('जतन करा') }}</button>
     </form>
 
     @if ($activity->exists)
         <form method="POST" action="{{ route('admin.activities.destroy', $activity) }}" style="margin-top:1rem;" onsubmit="return confirm('{{ __('हा उपक्रम हटवायचा?') }}');">
             @csrf @method('DELETE')
-            <button class="btn btn-danger btn-sm">{{ __('हटवा') }}</button>
+            <button class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('हटवा') }}</button>
         </form>
     @endif
 @endsection

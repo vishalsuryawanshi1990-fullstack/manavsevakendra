@@ -9,7 +9,7 @@
             @if ($application->member)
                 <a href="{{ route('admin.members.show', $application->member) }}" class="btn btn-primary btn-sm">{{ __('सदस्य प्रोफाइल (') }}{{ $application->member->member_number }})</a>
             @endif
-            <a href="{{ route('admin.registrations.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('यादीकडे परत') }}</a>
+            <a href="{{ route('admin.registrations.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('यादीकडे परत') }}</a>
         </div>
     </div>
 
@@ -108,13 +108,13 @@
                     <input type="text" id="rejection_reason" name="rejection_reason" value="{{ old('rejection_reason', $application->rejection_reason) }}" />
                 </div>
             </div>
-            <button type="submit" class="btn btn-primary">{{ __('अद्ययावत करा') }}</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('अद्ययावत करा') }}</button>
         </form>
 
         <form method="POST" action="{{ route('admin.registrations.destroy', $application) }}" style="margin-top:1rem;" onsubmit="return confirm('{{ __('हा अर्ज कायमचा हटवायचा आहे का?') }}');">
             @csrf
             @method('DELETE')
-            <button type="submit" class="btn btn-danger btn-sm">{{ __('अर्ज हटवा') }}</button>
+            <button type="submit" class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('अर्ज हटवा') }}</button>
         </form>
     </div>
 @endsection

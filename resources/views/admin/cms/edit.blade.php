@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ $section->label }}</h2>
-        <a href="{{ route('admin.cms.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('यादीकडे परत') }}</a>
+        <a href="{{ route('admin.cms.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('यादीकडे परत') }}</a>
     </div>
 
     <div class="card">
@@ -18,7 +18,7 @@
             <div class="field">
                 <textarea name="data_json" class="code" spellcheck="false">{{ old('data_json', $json) }}</textarea>
             </div>
-            <button type="submit" class="btn btn-primary">{{ __('जतन करा') }}</button>
+            <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('जतन करा') }}</button>
         </form>
     </div>
 @endsection

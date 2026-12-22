@@ -14,13 +14,13 @@
                 @forelse ($links as $l)
                     <tr>
                         <td>{{ $l->sort_order }}</td>
-                        <td><span class="share-buttons" style="margin:0;"><span class="sh-{{ $l->platform }}" style="padding:.25rem .7rem; border-radius:999px; color:#fff; background:{{ in_array($l->platform, ['whatsapp','facebook','x','telegram','linkedin']) ? '' : 'var(--navy-700)' }}">{{ \App\Models\SocialLink::PLATFORMS[$l->platform] ?? $l->platform }}</span></span></td>
+                        <td><span class="share-buttons" style="margin:0;"><span class="sh-{{ $l->platform }}" style="padding:.25rem .7rem; border-radius:999px; color:#fff;">{{ \App\Models\SocialLink::PLATFORMS[$l->platform] ?? $l->platform }}</span></span></td>
                         <td>{{ $l->label }}</td>
                         <td><a href="{{ $l->url }}" target="_blank" rel="noopener">{{ \Illuminate\Support\Str::limit($l->url, 45) }}</a></td>
                         <td><span class="badge badge-{{ $l->is_active ? 'active' : 'inactive' }}">{{ $l->is_active ? __('दिसते') : __('लपवले') }}</span></td>
                         <td class="actions">
                             <a href="{{ route('admin.social.index', ['edit' => $l->id]) }}" class="btn btn-secondary btn-sm">{{ __('संपादन') }}</a>
-                            <form method="POST" action="{{ route('admin.social.destroy', $l) }}" class="inline" onsubmit="return confirm('{{ __('हटवायची?') }}');">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">{{ __('हटवा') }}</button></form>
+                            <form method="POST" action="{{ route('admin.social.destroy', $l) }}" class="inline" onsubmit="return confirm('{{ __('हटवायची?') }}');">@csrf @method('DELETE')<button class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('हटवा') }}</button></form>
                         </td>
                     </tr>
                 @empty
@@ -63,7 +63,7 @@
         <form method="GET" class="filters" style="margin-bottom:.5rem;">
             <input type="url" name="share" value="{{ request('share') }}" placeholder="https://..." style="flex:1;" />
             <input type="text" name="share_text" value="{{ request('share_text') }}" placeholder="{{ __('संदेश') }}" style="flex:1;" />
-            <button class="btn btn-primary btn-sm">{{ __('शेअर बटणे तयार करा') }}</button>
+            <button class="btn btn-primary btn-sm"><x-icon name="share" />{{ __('शेअर बटणे तयार करा') }}</button>
         </form>
         @if (request('share') && filter_var(request('share'), FILTER_VALIDATE_URL))
             @include('admin.partials.share', ['url' => request('share'), 'text' => request('share_text') ?: __('मानव सेवा केंद्र')])

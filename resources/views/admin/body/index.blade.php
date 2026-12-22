@@ -7,7 +7,7 @@
         <h2>{{ __('मंडळ व पदाधिकारी') }}</h2>
         <div class="actions">
             <a href="{{ route('admin.body.index', $showPast ? [] : ['past' => 1]) }}" class="btn btn-secondary btn-sm">{{ $showPast ? __('फक्त सध्याचे') : __('माजी पदाधिकारी सह') }}</a>
-            <a href="{{ route('admin.body.create') }}" class="btn btn-primary btn-sm">{{ __('+ पदाधिकारी जोडा') }}</a>
+            <a href="{{ route('admin.body.create') }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('पदाधिकारी जोडा') }}</a>
         </div>
     </div>
 
@@ -26,7 +26,7 @@
                             <td>{{ $b->mobile }}</td>
                             <td>{{ optional($b->term_start)->format('M Y') }} – {{ optional($b->term_end)->format('M Y') ?: __('चालू') }} @unless ($b->is_active)<span class="badge badge-inactive">{{ __('माजी') }}</span>@endunless</td>
                             <td>{{ $b->show_on_website ? '✓' : '—' }}</td>
-                            <td><a href="{{ route('admin.body.edit', $b) }}" class="btn btn-secondary btn-sm">{{ __('संपादन') }}</a></td>
+                            <td><a href="{{ route('admin.body.edit', $b) }}" class="btn btn-secondary btn-sm"><x-icon name="pencil" />{{ __('संपादन') }}</a></td>
                         </tr>
                     @endforeach
                 </tbody>

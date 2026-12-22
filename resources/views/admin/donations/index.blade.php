@@ -6,8 +6,8 @@
     <div class="admin-topbar">
         <h2>{{ __('देणग्या व पावत्या') }} <span class="muted">{{ __('(यशस्वी: ₹') }}{{ number_format($paidTotal) }})</span></h2>
         <div class="actions">
-            <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="btn btn-secondary btn-sm">CSV / Excel</a>
-            <a href="{{ route('admin.donations.create') }}" class="btn btn-primary btn-sm">{{ __('+ ऑफलाइन देणगी नोंद') }}</a>
+            <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="btn btn-secondary btn-sm"><x-icon name="download" />CSV / Excel</a>
+            <a href="{{ route('admin.donations.create') }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('ऑफलाइन देणगी नोंद') }}</a>
         </div>
     </div>
 
@@ -31,8 +31,8 @@
                 <option value="{{ $k }}" @selected(($filters['mode'] ?? '') === $k)>{{ __($v) }}</option>
             @endforeach
         </select>
-        <button type="submit" class="btn btn-primary btn-sm">{{ __('फिल्टर करा') }}</button>
-        <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm">{{ __('रीसेट') }}</a>
+        <button type="submit" class="btn btn-primary btn-sm"><x-icon name="filter" />{{ __('फिल्टर करा') }}</button>
+        <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm"><x-icon name="reset" />{{ __('रीसेट') }}</a>
     </form>
 
     <div class="card">
@@ -50,9 +50,9 @@
                         <td>{{ __(\App\Models\Donation::MODES[$d->mode] ?? $d->mode) }}</td>
                         <td><span class="badge badge-{{ $d->payment_status }}">{{ $d->payment_status }}</span></td>
                         <td class="actions">
-                            @if ($d->payment_status === 'paid')<a class="btn btn-secondary btn-sm" href="{{ route('admin.donations.receipt', $d) }}">{{ __('पावती') }}</a>@endif
+                            @if ($d->payment_status === 'paid')<a class="btn btn-secondary btn-sm" href="{{ route('admin.donations.receipt', $d) }}"><x-icon name="receipt" />{{ __('पावती') }}</a>@endif
                             @unless ($d->payment_status === 'paid' && $d->mode === 'online')
-                                <form method="POST" action="{{ route('admin.donations.destroy', $d) }}" class="inline" onsubmit="return confirm('{{ __('ही नोंद हटवायची?') }}');">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">{{ __('हटवा') }}</button></form>
+                                <form method="POST" action="{{ route('admin.donations.destroy', $d) }}" class="inline" onsubmit="return confirm('{{ __('ही नोंद हटवायची?') }}');">@csrf @method('DELETE')<button class="btn btn-danger btn-sm"><x-icon name="trash" />{{ __('हटवा') }}</button></form>
                             @endunless
                         </td>
                     </tr>

@@ -6,9 +6,9 @@
     <div class="admin-topbar">
         <h2>{{ __('जमा-खर्च हिशेब') }}</h2>
         <div class="actions">
-            <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="btn btn-secondary btn-sm">CSV / Excel</a>
-            <a href="{{ route('admin.transactions.create', ['type' => 'income']) }}" class="btn btn-secondary btn-sm">{{ __('+ जमा') }}</a>
-            <a href="{{ route('admin.transactions.create', ['type' => 'expense']) }}" class="btn btn-primary btn-sm">{{ __('+ खर्च') }}</a>
+            <a href="{{ request()->fullUrlWithQuery(['export' => 'csv']) }}" class="btn btn-secondary btn-sm"><x-icon name="download" />CSV / Excel</a>
+            <a href="{{ route('admin.transactions.create', ['type' => 'income']) }}" class="btn btn-secondary btn-sm"><x-icon name="plus" />{{ __('जमा') }}</a>
+            <a href="{{ route('admin.transactions.create', ['type' => 'expense']) }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('खर्च') }}</a>
         </div>
     </div>
 
@@ -26,14 +26,14 @@
                 <option value="{{ $k }}" @selected(($filters['mode'] ?? '') === $k)>{{ __($v) }}</option>
             @endforeach
         </select>
-        <button type="submit" class="btn btn-primary btn-sm">{{ __('दाखवा') }}</button>
-        <a href="{{ route('admin.transactions.index') }}" class="btn btn-secondary btn-sm">{{ __('चालू आर्थिक वर्ष') }}</a>
+        <button type="submit" class="btn btn-primary btn-sm"><x-icon name="filter" />{{ __('दाखवा') }}</button>
+        <a href="{{ route('admin.transactions.index') }}" class="btn btn-secondary btn-sm"><x-icon name="reset" />{{ __('चालू आर्थिक वर्ष') }}</a>
     </form>
 
     <div class="stat-grid">
-        <div class="stat-card green"><div class="value">₹{{ number_format($income) }}</div><div class="label">{{ __('एकूण जमा') }}</div></div>
-        <div class="stat-card maroon"><div class="value">₹{{ number_format($expense) }}</div><div class="label">{{ __('एकूण खर्च') }}</div></div>
-        <div class="stat-card"><div class="value">₹{{ number_format($income - $expense) }}</div><div class="label">{{ __('शिल्लक (या कालावधीत)') }}</div></div>
+        <div class="stat-card green"><x-icon name="trending-up" class="stat-icon" /><div class="value">₹{{ number_format($income) }}</div><div class="label">{{ __('एकूण जमा') }}</div></div>
+        <div class="stat-card maroon"><x-icon name="trending-down" class="stat-icon" /><div class="value">₹{{ number_format($expense) }}</div><div class="label">{{ __('एकूण खर्च') }}</div></div>
+        <div class="stat-card"><x-icon name="wallet" class="stat-icon" /><div class="value">₹{{ number_format($income - $expense) }}</div><div class="label">{{ __('शिल्लक (या कालावधीत)') }}</div></div>
     </div>
 
     <div class="two-col">
@@ -49,7 +49,7 @@
                                 @if ($t->activity)<div class="muted">{{ __('उपक्रम:') }} {{ $t->activity->title }}</div>@endif</td>
                             <td>{{ __(\App\Models\Transaction::MODES[$t->mode] ?? $t->mode) }}<div class="muted">{{ $t->reference }}</div></td>
                             <td class="text-right {{ $t->type === 'income' ? 'amount-in' : 'amount-out' }}">{{ $t->type === 'income' ? '+' : '−' }}₹{{ number_format($t->amount, 2) }}</td>
-                            <td>@if ($t->source_type)<span class="muted" title="{{ __('ऑनलाइन पेमेंटमधून आपोआप') }}">auto</span>@else<a href="{{ route('admin.transactions.edit', $t) }}" class="btn btn-secondary btn-sm">{{ __('संपादन') }}</a>@endif</td>
+                            <td>@if ($t->source_type)<span class="muted" title="{{ __('ऑनलाइन पेमेंटमधून आपोआप') }}">auto</span>@else<a href="{{ route('admin.transactions.edit', $t) }}" class="btn btn-secondary btn-sm"><x-icon name="pencil" />{{ __('संपादन') }}</a>@endif</td>
                         </tr>
                     @empty
                         <tr><td colspan="6">{{ __('या कालावधीत नोंद नाही.') }}</td></tr>

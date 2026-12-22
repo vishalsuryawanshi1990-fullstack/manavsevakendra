@@ -5,7 +5,7 @@
 @section('content')
     <div class="admin-topbar">
         <h2>{{ __('सूचना / सदस्य नोटिफिकेशन') }}</h2>
-        <a href="{{ route('admin.notices.create') }}" class="btn btn-primary btn-sm">{{ __('+ नवीन सूचना पाठवा') }}</a>
+        <a href="{{ route('admin.notices.create') }}" class="btn btn-primary btn-sm"><x-icon name="plus" />{{ __('नवीन सूचना पाठवा') }}</a>
     </div>
 
     <div class="card">
@@ -19,7 +19,7 @@
                         <td>{{ __(\App\Models\Notice::AUDIENCES[$n->audience] ?? $n->audience) }}</td>
                         <td>@if ($n->send_email){{ $n->email_sent_count }} ✓ @if ($n->email_failed_count)<span class="amount-out">· {{ $n->email_failed_count }} ✗</span>@endif @else — @endif</td>
                         <td>{{ $n->show_on_website ? '✓' : '—' }}</td>
-                        <td><a href="{{ route('admin.notices.show', $n) }}" class="btn btn-secondary btn-sm">{{ __('पहा / WhatsApp') }}</a></td>
+                        <td><a href="{{ route('admin.notices.show', $n) }}" class="btn btn-secondary btn-sm"><x-icon name="eye" />{{ __('पहा / WhatsApp') }}</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="6">{{ __('अद्याप सूचना पाठवलेली नाही.') }}</td></tr>

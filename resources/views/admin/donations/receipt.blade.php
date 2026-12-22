@@ -6,8 +6,8 @@
     <div class="admin-topbar no-print">
         <h2>{{ __('देणगी पावती') }}</h2>
         <div class="actions">
-            <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm">&larr; {{ __('देणग्या') }}</a>
-            <button onclick="window.print()" class="btn btn-primary btn-sm">{{ __('प्रिंट / PDF') }}</button>
+            <a href="{{ route('admin.donations.index') }}" class="btn btn-secondary btn-sm"><x-icon name="arrow-left" />{{ __('देणग्या') }}</a>
+            <button onclick="window.print()" class="btn btn-primary btn-sm"><x-icon name="printer" />{{ __('प्रिंट / PDF') }}</button>
         </div>
     </div>
 

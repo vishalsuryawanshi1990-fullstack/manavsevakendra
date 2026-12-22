@@ -8,48 +8,48 @@
     </div>
 
     <div class="stat-grid">
-        <div class="stat-card green"><div class="value">{{ $stats['members_active'] }}</div><div class="label">{{ __('सक्रिय सदस्य') }}</div></div>
-        <div class="stat-card"><div class="value">{{ $stats['body_active'] }}</div><div class="label">{{ __('पदाधिकारी') }}</div></div>
-        <div class="stat-card"><div class="value">{{ $stats['activities'] }}</div><div class="label">{{ __('सामाजिक उपक्रम') }}</div></div>
-        <div class="stat-card"><div class="value">{{ number_format($stats['beneficiaries']) }}</div><div class="label">{{ __('लाभार्थी') }}</div></div>
-        <div class="stat-card maroon"><div class="value">{{ $stats['campaigns_open'] }}</div><div class="label">{{ __('सुरू देणगी मोहीम') }}</div></div>
-        <div class="stat-card green"><div class="value">₹{{ number_format($stats['donations_paid'], 0) }}</div><div class="label">{{ __('एकूण देणग्या') }}</div></div>
-        <div class="stat-card light"><div class="value">₹{{ number_format($stats['fy_income'], 0) }}</div><div class="label">{{ __('या आर्थिक वर्षात जमा') }}</div></div>
-        <div class="stat-card light"><div class="value">₹{{ number_format($stats['fy_expense'], 0) }}</div><div class="label">{{ __('या आर्थिक वर्षात खर्च') }}</div></div>
+        <div class="stat-card green"><x-icon name="users" class="stat-icon" /><div class="value">{{ $stats['members_active'] }}</div><div class="label">{{ __('सक्रिय सदस्य') }}</div></div>
+        <div class="stat-card"><x-icon name="landmark" class="stat-icon" /><div class="value">{{ $stats['body_active'] }}</div><div class="label">{{ __('पदाधिकारी') }}</div></div>
+        <div class="stat-card"><x-icon name="sprout" class="stat-icon" /><div class="value">{{ $stats['activities'] }}</div><div class="label">{{ __('सामाजिक उपक्रम') }}</div></div>
+        <div class="stat-card"><x-icon name="heart" class="stat-icon" /><div class="value">{{ number_format($stats['beneficiaries']) }}</div><div class="label">{{ __('लाभार्थी') }}</div></div>
+        <div class="stat-card maroon"><x-icon name="megaphone" class="stat-icon" /><div class="value">{{ $stats['campaigns_open'] }}</div><div class="label">{{ __('सुरू देणगी मोहीम') }}</div></div>
+        <div class="stat-card green"><x-icon name="rupee" class="stat-icon" /><div class="value">₹{{ number_format($stats['donations_paid'], 0) }}</div><div class="label">{{ __('एकूण देणग्या') }}</div></div>
+        <div class="stat-card light"><x-icon name="trending-up" class="stat-icon" /><div class="value">₹{{ number_format($stats['fy_income'], 0) }}</div><div class="label">{{ __('या आर्थिक वर्षात जमा') }}</div></div>
+        <div class="stat-card light"><x-icon name="trending-down" class="stat-icon" /><div class="value">₹{{ number_format($stats['fy_expense'], 0) }}</div><div class="label">{{ __('या आर्थिक वर्षात खर्च') }}</div></div>
     </div>
 
     <div class="card actions">
         <strong style="margin-right:.5rem;">{{ __('जलद कृती:') }}</strong>
-        <a href="{{ route('admin.notices.create') }}" class="btn btn-primary btn-sm">{{ __('सदस्यांना सूचना पाठवा') }}</a>
-        <a href="{{ route('admin.campaigns.create') }}" class="btn btn-secondary btn-sm">{{ __('देणगी लिंक तयार करा') }}</a>
-        <a href="{{ route('admin.donations.create') }}" class="btn btn-secondary btn-sm">{{ __('ऑफलाइन देणगी') }}</a>
-        <a href="{{ route('admin.activities.create') }}" class="btn btn-secondary btn-sm">{{ __('उपक्रम नोंदवा') }}</a>
-        <a href="{{ route('admin.transactions.create') }}" class="btn btn-secondary btn-sm">{{ __('खर्च नोंदवा') }}</a>
+        <a href="{{ route('admin.notices.create') }}" class="btn btn-primary btn-sm"><x-icon name="bell" />{{ __('सदस्यांना सूचना पाठवा') }}</a>
+        <a href="{{ route('admin.campaigns.create') }}" class="btn btn-secondary btn-sm"><x-icon name="megaphone" />{{ __('देणगी लिंक तयार करा') }}</a>
+        <a href="{{ route('admin.donations.create') }}" class="btn btn-secondary btn-sm"><x-icon name="receipt" />{{ __('ऑफलाइन देणगी') }}</a>
+        <a href="{{ route('admin.activities.create') }}" class="btn btn-secondary btn-sm"><x-icon name="sprout" />{{ __('उपक्रम नोंदवा') }}</a>
+        <a href="{{ route('admin.transactions.create') }}" class="btn btn-secondary btn-sm"><x-icon name="wallet" />{{ __('खर्च नोंदवा') }}</a>
     </div>
 
     <h3>{{ __('ऑनलाइन नोंदणी अर्ज') }}</h3>
     <div class="stat-grid">
-        <div class="stat-card">
+        <div class="stat-card"><x-icon name="file-text" class="stat-icon" />
             <div class="value">{{ $stats['total'] }}</div>
             <div class="label">{{ __('एकूण अर्ज') }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card"><x-icon name="users" class="stat-icon" />
             <div class="value">{{ $stats['life_membership'] }}</div>
             <div class="label">{{ __('आजीव सदस्यत्व') }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card"><x-icon name="heart" class="stat-icon" />
             <div class="value">{{ $stats['donation'] }}</div>
             <div class="label">{{ __('देणगी नोंदणी') }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card"><x-icon name="rupee" class="stat-icon" />
             <div class="value">₹{{ number_format($stats['amount_collected'], 0) }}</div>
             <div class="label">{{ __('जमा रक्कम (Paid)') }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card"><x-icon name="check" class="stat-icon" />
             <div class="value">{{ $stats['paid'] }} / {{ $stats['pending_payment'] }}</div>
             <div class="label">Paid / Payment Pending</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card"><x-icon name="clock" class="stat-icon" />
             <div class="value">{{ $stats['pending_review'] }}</div>
             <div class="label">{{ __('पुनरावलोकन प्रलंबित') }}</div>
         </div>
@@ -78,7 +78,7 @@
                         <td>₹{{ number_format($app->amount, 0) }}</td>
                         <td><span class="badge badge-{{ $app->payment_status }}">{{ $app->payment_status }}</span></td>
                         <td><span class="badge badge-{{ $app->status }}">{{ $app->status }}</span></td>
-                        <td><a href="{{ route('admin.registrations.show', $app) }}" class="btn btn-secondary btn-sm">{{ __('पहा') }}</a></td>
+                        <td><a href="{{ route('admin.registrations.show', $app) }}" class="btn btn-secondary btn-sm"><x-icon name="eye" />{{ __('पहा') }}</a></td>
                     </tr>
                 @empty
                     <tr><td colspan="7">{{ __('अद्याप कोणतेही अर्ज नाहीत.') }}</td></tr>

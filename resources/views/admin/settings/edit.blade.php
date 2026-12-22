@@ -87,6 +87,6 @@
             <p class="hint">{{ __('ई-मेल पाठवण्यासाठी सर्व्हरच्या .env मध्ये MAIL_MAILER=smtp व MAIL_* सेटिंग्स आवश्यक आहेत.') }}</p>
         </div>
 
-        <button type="submit" class="btn btn-primary">{{ __('सर्व सेटिंग्स जतन करा') }}</button>
+        <button type="submit" class="btn btn-primary"><x-icon name="save" />{{ __('सर्व सेटिंग्स जतन करा') }}</button>
     </form>
 @endsection
