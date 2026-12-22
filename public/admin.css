@@ -245,3 +245,10 @@ input[type=url], input[type=file], input[type=tel] { width: 100%; padding: .55re
   .admin-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .25rem; }
   .nav-heading { grid-column: 1 / -1; }
 }
+
+/* Donation receipt header */
+.receipt-head { display: flex; align-items: center; gap: 1.25rem; border-bottom: 2px solid var(--gold-500); padding-bottom: .75rem; margin-bottom: 1rem; }
+.receipt-logo { width: 96px; height: 96px; object-fit: contain; flex-shrink: 0; }
+.receipt-org { flex: 1; text-align: center; }
+@media (max-width: 560px) { .receipt-head { flex-direction: column; } }
+@media print { .receipt-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

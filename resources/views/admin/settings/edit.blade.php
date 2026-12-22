@@ -52,7 +52,7 @@
             <h3 style="margin-top:0;">{{ __('संस्था तपशील') }}</h3>
             <div class="field">
                 <label for="address">{{ __('पत्ता') }}</label>
-                <textarea id="address" name="address" rows="2">{{ old('address', $settings['address']->value ?? '') }}</textarea>
+                <textarea id="address" name="address" rows="2">{{ old('address', filled($settings['address']->value ?? null) ? $settings['address']->value : \App\Models\Setting::DEFAULT_ADDRESS) }}</textarea>
             </div>
             <div class="field">
                 <label for="reg_trust_number">{{ __('सार्वजनिक विश्वस्त संस्था नोंदणी क्र.') }}</label>

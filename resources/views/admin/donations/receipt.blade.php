@@ -12,15 +12,18 @@
     </div>
 
     <div class="card" style="max-width:720px; border:2px solid var(--navy-900);">
-        <div style="text-align:center; border-bottom:2px solid var(--gold-500); padding-bottom:.75rem; margin-bottom:1rem;">
+        <div class="receipt-head">
+            <img src="{{ asset('images/logo.jpeg') }}" alt="{{ __('मानव सेवा केंद्र') }}" class="receipt-logo">
+            <div class="receipt-org">
             <h2 style="margin:0; color:var(--maroon-600);">{{ __('मानव सेवा केंद्र') }}</h2>
-            <div class="muted">{{ $org['address'] ?? '' }}</div>
+            <div class="muted">{{ filled($org['address'] ?? null) ? $org['address'] : \App\Models\Setting::DEFAULT_ADDRESS }}</div>
             <div class="muted">
                 @if (! empty($org['reg_trust_number'])) {{ __('सार्व. विश्वस्त नों. क्र.') }} {{ $org['reg_trust_number'] }} @endif
                 @if (! empty($org['reg_society_number'])) {{ __('· संस्था नों. क्र.') }} {{ $org['reg_society_number'] }} @endif
             </div>
             @if (! empty($org['pan_80g']))<div class="muted">{{ $org['pan_80g'] }}</div>@endif
             <h3 style="margin:.75rem 0 0; letter-spacing:.1em;">{{ __('देणगी पावती') }}</h3>
+            </div>
         </div>
         <div class="detail-grid">
             <div class="item"><div class="k">{{ __('पावती क्रमांक') }}</div><div class="v">{{ $donation->receipt_number }}</div></div>
